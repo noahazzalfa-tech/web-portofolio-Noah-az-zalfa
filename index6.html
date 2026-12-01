@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noah Az Zalfa | My Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #4285f4;
+  --dark: #151d30;
+  --text: #566171;
+  --bg: #ffffff;
+  --soft: #f5f8fc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+}
+* {margin: 0;padding: 0;box-sizing: border-box;scroll-behavior: smooth;}
+body {font-family: 'Poppins', sans-serif;background: var(--bg);color: var(--dark);transition: .3s;}
+body.dark {--bg: #101827;--dark: #f5f7ff;--text: #c0c9d7;--soft: #182438;--card: #1d2b40;--border: #34435a;}
+a {text-decoration: none;color: inherit;}
+header {height: 85px;padding: 0 6%;display: flex;align-items: center;justify-content: space-between;background: var(--bg);border-bottom: 1px solid var(--border);position: sticky;top: 0;z-index: 1000;}
+.logo {font-size: 27px;font-weight: 800;color: var(--dark);}
+.logo span {color: var(--blue);}
+.nav {display: flex;gap: 24px;align-items: center;}
+.nav a {font-size: 14px;font-weight: 500;transition: .3s;}
+.nav a:hover {color: var(--blue);}
+.header-actions {display: flex;align-items: center;gap: 12px;}
+.lang-btn {background: var(--blue);color: #fff;border: 0;padding: 8px 14px;border-radius: 20px;font-weight: 700;cursor: pointer;font-family: inherit;font-size: 13px;}
+.theme-btn, .menu-btn {background: none;border: none;font-size: 25px;cursor: pointer;color: var(--dark);}
+.menu-btn {display: none;}
+section {padding: 95px 10%;}
+.hero {min-height: 680px;display: flex;align-items: center;justify-content: space-between;gap: 45px;background: linear-gradient(135deg, var(--bg), var(--soft));}
+.hero-content {flex: 1;text-align: center;}
+.hero-small {color: var(--blue);font-size: 22px;font-weight: 600;}
+.hero h1 {font-size: clamp(42px, 6.5vw, 72px);font-weight: 800;line-height: 1.2;margin: 22px 0;}
+.hero h1 span {color: var(--blue);}
+.hero p {color: var(--text);font-size: 18px;line-height: 1.9;margin-bottom: 35px;}
+.btn {display: inline-block;padding: 15px 26px;border-radius: 15px;background: var(--blue);color: white;font-weight: 600;margin: 7px;transition: .3s;box-shadow: 0 8px 20px #4285f430;border: none;cursor: pointer;font-family: inherit;}
+.btn:hover {transform: translateY(-4px);}
+.btn-light {background: var(--soft);color: var(--dark);border: 1px solid var(--border);box-shadow: none;}
+.hero-photo {flex: 1;display: flex;justify-content: center;}
+.hero-photo img {width: 330px;height: 400px;object-fit: cover;border-radius: 180px 180px 35px 35px;border: 6px solid var(--blue);background: var(--soft);}
+.subtitle {color: var(--blue);font-weight: 700;letter-spacing: 3px;font-size: 14px;text-transform: uppercase;}
+.section-title {font-size: 43px;font-weight: 800;margin-bottom: 12px;}
+.line {width: 140px;height: 8px;background: var(--blue);border-radius: 20px;margin-bottom: 45px;}
+.about {background: var(--soft);}
+.about-text {color: var(--text);font-size: 17px;line-height: 2;max-width: 900px;margin-bottom: 35px;}
+.grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));gap: 25px;}
+.card {background: var(--card);border: 1px solid var(--border);border-radius: 25px;padding: 30px;box-shadow: 0 10px 25px #00000009;transition: .3s;}
+.card:hover {transform: translateY(-6px);box-shadow: 0 15px 30px #4285f420;}
+.card h3 {font-size: 21px;margin-bottom: 18px;}
+.card p {color: var(--text);line-height: 1.8;}
+.education {margin-top: 35px;}
+.education-item {margin: 20px 0;}
+.education-item strong {display: block;font-size: 17px;}
+.education-item span {color: var(--text);font-size: 14px;}
+.journey {background: var(--bg);}
+.timeline {border-left: 3px solid var(--blue);padding-left: 30px;}
+.timeline-item {position: relative;margin-bottom: 35px;}
+.timeline-item::before {content: '';position: absolute;left: -40px;top: 5px;width: 17px;height: 17px;background: var(--blue);border-radius: 50%;}
+.timeline-item h3 {margin-bottom: 8px;}
+.timeline-item p {color: var(--text);line-height: 1.8;}
+.projects, .certificates, .skills {background: var(--soft);}
+.search-box {display: flex;flex-wrap: wrap;gap: 15px;margin-bottom: 35px;}
+.search-box input, .search-box select {flex: 1;min-width: 200px;padding: 18px;border: 1px solid var(--border);border-radius: 15px;background: var(--card);color: var(--dark);font-family: inherit;font-size: 15px;}
+.project-card {padding: 0;overflow: hidden;display: flex;flex-direction: column;}
+.project-img {height: 205px;background: linear-gradient(135deg, #4285f4, #7fb1ff);display: flex;justify-content: center;align-items: center;overflow: hidden;position: relative;}
+.project-img img {width: 100%;height: 100%;object-fit: cover;display: block;}
+.project-info {padding: 25px;display: flex;flex-direction: column;flex: 1;}
+.project-info h3 {font-size: 21px;margin-bottom: 10px;}
+.project-meta {font-size: 13px;color: var(--blue);font-weight: 600;margin-bottom: 10px;}
+.project-info p {font-size: 14px;margin-bottom: 16px;}
+.tags {display: flex;flex-wrap: wrap;gap: 8px;}
+.tags span {background: #4285f41a;color: var(--blue);padding: 6px 12px;border-radius: 8px;font-size: 12px;font-weight: 600;}
+.project-actions {margin-top: auto;padding-top: 20px;display: flex;gap: 14px;align-items: center;flex-wrap: wrap;}
+.project-link {color: var(--blue);font-weight: 600;font-size: 14px;background: none;border: none;cursor: pointer;padding: 0;font-family: inherit;}
+.project-link:hover {text-decoration: underline;}
+.modal-backdrop {display: none;position: fixed;inset: 0;background: rgba(15, 23, 42, 0.65);z-index: 2000;align-items: center;justify-content: center;padding: 20px;}
+.modal-backdrop.active {display: flex;}
+.modal-box {background: var(--card);color: var(--dark);border: 1px solid var(--border);border-radius: 24px;max-width: 620px;width: 100%;padding: 32px;max-height: 88vh;overflow-y: auto;box-shadow: 0 20px 50px rgba(0,0,0,0.25);}
+.modal-header {display: flex;justify-content: space-between;align-items: center;margin-bottom: 18px;}
+.modal-close {background: var(--soft);border: 1px solid var(--border);color: var(--dark);width: 38px;height: 38px;border-radius: 50%;font-size: 20px;cursor: pointer;}
+.modal-section {margin-bottom: 16px;}
+.modal-section h4 {color: var(--blue);font-size: 14px;text-transform: uppercase;letter-spacing: 1px;margin-bottom: 6px;}
+.modal-section p {color: var(--text);font-size: 14px;line-height: 1.75;}
+.skills-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));gap: 22px;}
+.skill-card {background: var(--card);padding: 25px;border-radius: 22px;border: 1px solid var(--border);box-shadow: 0 8px 20px #00000008;}
+.skill-top {display: flex;justify-content: space-between;font-weight: 600;margin-bottom: 15px;}
+.skill-top span:last-child {color: var(--blue);}
+.progress {height: 12px;background: var(--soft);border-radius: 20px;overflow: hidden;}
+.progress div {height: 100%;background: var(--blue);border-radius: 20px;}
+.level {color: #98a3b2;font-size: 12px;margin-top: 12px;font-weight: 600;}
+.certificate-card {padding: 0;overflow: hidden;display: flex;flex-direction: column;}
+.certificate-card img {width: 100%;height: 220px;object-fit: cover;background: var(--soft);display: block;}
+.certificate-info {padding: 22px 25px 25px;}
+.certificate-info h3 {font-size: 18px;margin-bottom: 6px;}
+.certificate-info span {display: inline-block;font-size: 12px;font-weight: 600;color: var(--blue);margin-bottom: 8px;}
+.certificate-info p {font-size: 14px;color: var(--text);line-height: 1.7;margin-top: 4px;}
+.contact {text-align: center;}
+.contact-intro {color: var(--text);line-height: 2;max-width: 650px;margin: 0 auto 60px;}
+.contact-list {display: grid;grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));gap: 20px;text-align: left;}
+.contact-card {display: flex;align-items: center;gap: 18px;padding: 25px;border-radius: 22px;background: var(--soft);border: 1px solid var(--border);}
+.contact-icon {background: #4285f41c;color: var(--blue);width: 60px;height: 60px;display: grid;place-items: center;font-size: 25px;border-radius: 15px;flex-shrink: 0;}
+.contact-card small {color: #9ba6b4;font-weight: 600;}
+.contact-card strong {display: block;font-size: 14px;overflow-wrap: anywhere;}
+footer {padding: 30px;text-align: center;background: var(--soft);color: var(--text);}
+.back-top {position: fixed;right: 25px;bottom: 25px;width: 58px;height: 58px;border: none;background: #2463e9;color: white;font-size: 27px;border-radius: 50%;cursor: pointer;box-shadow: 0 8px 20px #2463e940;display: none;z-index: 999;}
+@media(max-width: 960px) {
+  .nav {display: none;position: absolute;top: 85px;left: 0;width: 100%;background: var(--bg);padding: 25px;flex-direction: column;border-bottom: 1px solid var(--border);}
+  .nav.active {display: flex;}
+  .menu-btn {display: block;}
+  .hero {flex-direction: column;padding-top: 75px;text-align: center;}
+  .hero-photo img {width: 260px;height: 320px;}
+  section {padding: 75px 7%;}
+  .section-title {font-size: 35px;}
+}
+@media(max-width: 480px) {.hero h1 {font-size: 42px;}.hero p {font-size: 15px;}.logo {font-size: 23px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo">NOAH<span>Dev.</span></a>
+  <nav class="nav" id="nav">
+    <a href="#home" data-id="Home" data-en="Home">Home</a>
+    <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
+    <a href="#journey" data-id="Journey" data-en="Journey">Journey</a>
+    <a href="#projects" data-id="Projek" data-en="Projects">Projek</a>
+    <a href="#skills" data-id="Skill" data-en="Skills">Skill</a>
+    <a href="#certificates" data-id="Sertifikat" data-en="Certificates">Sertifikat</a>
+    <a href="#contact" data-id="Contact" data-en="Contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="lang-btn" onclick="gantiBahasa()">ID | EN</button>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Ganti Tema">☾</button>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Buka Menu">☰</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-small" data-id="Hello! Saya" data-en="Hello! I'm">Hello! Saya</div>
+    <h1><span>Noah Az Zalfa</span></h1>
+    <p data-id="UI/UX Designer & Front-end Developer Student di SMKN 2 Banjarmasin (PPLG). Membangun pengalaman digital yang kreatif, menarik, dan mudah digunakan." data-en="UI/UX Designer & Front-end Developer Student at SMKN 2 Banjarmasin (PPLG). Building creative, engaging, and easy-to-use digital experiences.">UI/UX Designer & Front-end Developer Student di SMKN 2 Banjarmasin (PPLG). Membangun pengalaman digital yang kreatif, menarik, dan mudah digunakan.</p>
+    <a href="#contact" class="btn" data-id="Kontak Saya" data-en="Contact Me">Kontak Saya</a>
+    <a href="#about" class="btn btn-light" data-id="📄 Profil & CV" data-en="📄 Profile & CV">📄 Profil & CV</a>
+    <br><br>
+    <a href="#projects"><b data-id="Lihat Projek →" data-en="View Projects →">Lihat Projek →</b></a>
+  </div>
+  <div class="hero-photo">
+    <img src="poto.1.jpeg" alt="Foto Noah Az Zalfa" onerror="this.onerror=null;this.src='https://placehold.co/330x400/4285f4/ffffff?text=Noah+Az+Zalfa';">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="subtitle" data-id="Kenali Saya" data-en="Get to know me">Get to know me</div>
+  <h2 class="section-title" data-id="Tentang Saya" data-en="About Me">Tentang Saya</h2>
+  <div class="line"></div>
+  <h2>📄 Bio</h2>
+  <p class="about-text" data-id="Halo, aku Noah Az Zalfa. Aku merupakan siswi jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) di SMKN 2 Banjarmasin yang memiliki ketertarikan dalam dunia teknologi, desain antarmuka, game edukasi, dan pemrograman web. Aku senang mengeksplorasi ide kreatif, menyusun alur logika yang jelas, serta mempelajari bagaimana sebuah aplikasi atau website dapat memberi pengalaman yang nyaman bagi pengguna. Bagiku, antarmuka yang ramah pengguna dan struktur kode yang rapi merupakan fondasi penting dalam menghadirkan karya digital yang bermanfaat." data-en="Hello, I'm Noah Az Zalfa. I'm a student of Software and Game Development (PPLG) at SMKN 2 Banjarmasin who is interested in technology, interface design, educational games, and web programming. I love exploring creative ideas, arranging clear logic flows, and learning how an app or website can provide a comfortable experience for users. For me, a user-friendly interface and neat code structure are important foundations for creating useful digital works.">Halo, aku Noah Az Zalfa. Aku merupakan siswi jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) di SMKN 2 Banjarmasin yang memiliki ketertarikan dalam dunia teknologi, desain antarmuka, game edukasi, dan pemrograman web. Aku senang mengeksplorasi ide kreatif, menyusun alur logika yang jelas, serta mempelajari bagaimana sebuah aplikasi atau website dapat memberi pengalaman yang nyaman bagi pengguna. Bagiku, antarmuka yang ramah pengguna dan struktur kode yang rapi merupakan fondasi penting dalam menghadirkan karya digital yang bermanfaat.</p>
+  <div class="card education">
+    <h3 data-id="🎓 Pendidikan" data-en="🎓 Education">🎓 Pendidikan</h3>
+    <div class="education-item"><strong>SDN SUNGAI MIAI 10</strong><span>2015 – 2021</span></div>
+    <div class="education-item"><strong>MTsN 2 Banjarmasin</strong><span>2021 – 2024</span></div>
+    <div class="education-item"><strong>SMK Negeri 2 Banjarmasin</strong><span data-id="Pengembangan Perangkat Lunak dan Gim (PPLG)" data-en="Software and Game Development (PPLG)">Pengembangan Perangkat Lunak dan Gim (PPLG)</span><br><span>2024 – 2027</span></div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section>
+  <div class="card" style="text-align:center;padding:45px 20px">
+    <div style="font-size:75px">👩🏻‍💻</div>
+    <h2 style="font-size:35px;margin:15px">Noah Az Zalfa</h2>
+    <h3 style="color:var(--blue)" data-id="UI/UX Designer & Front-end Developer Student" data-en="UI/UX Designer & Front-end Developer Student">UI/UX Designer & Front-end Developer Student</h3>
+    <br>
+    <div class="tags" style="justify-content:center"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>SCRATCH</span><span>FIGMA</span></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="subtitle" data-id="Perjalanan & Pengalaman Saya" data-en="My Journey & Experience">My Journey & Experience</div>
+  <h2 class="section-title" data-id="Perjalanan & Aktivitas" data-en="Journey & Activities">Perjalanan & Aktivitas</h2>
+  <div class="line"></div>
+  <div class="timeline">
+    <div class="timeline-item"><h3 data-id="Awal Mengenal Teknologi & Desain" data-en="Getting to Know Technology & Design">Awal Mengenal Teknologi & Desain</h3><p data-id="Mulai tertarik dengan dunia komputer, desain visual, serta cara kerja aplikasi dan game." data-en="Started to be interested in computers, visual design, and how apps and games work.">Mulai tertarik dengan dunia komputer, desain visual, serta cara kerja aplikasi dan game.</p></div>
+    <div class="timeline-item"><h3 data-id="Belajar di Jurusan PPLG" data-en="Studying in PPLG Major">Belajar di Jurusan PPLG</h3><p data-id="Mendalami algoritma, struktur kode, HTML, CSS, JavaScript, dan perancangan antarmuka di SMKN 2 Banjarmasin." data-en="Learning algorithms, code structure, HTML, CSS, JavaScript, and interface design at SMKN 2 Banjarmasin.">Mendalami algoritma, struktur kode, HTML, CSS, JavaScript, dan perancangan antarmuka di SMKN 2 Banjarmasin.</p></div>
+    <div class="timeline-item"><h3 data-id="Mengembangkan Game Edukasi" data-en="Developing Educational Games">Mengembangkan Game Edukasi</h3><p data-id="Merancang mekanik permainan, sprite, dan alur interaktif game edukasi menggunakan Scratch." data-en="Designing game mechanics, sprites, and interactive flows for educational games using Scratch.">Merancang mekanik permainan, sprite, dan alur interaktif game edukasi menggunakan Scratch.</p></div>
+    <div class="timeline-item"><h3 data-id="Membangun Website & Portofolio" data-en="Building Websites & Portfolio">Membangun Website & Portofolio</h3><p data-id="Mengembangkan website agensi game, proyek game ular, dan portofolio personal sebagai dokumentasi kompetensi." data-en="Developing game agency websites, snake game projects, and personal portfolios as competency documentation.">Mengembangkan website agensi game, proyek game ular, dan portofolio personal sebagai dokumentasi kompetensi.</p></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="subtitle" data-id="Karya Saya" data-en="My Works">My Works</div>
+  <h2 class="section-title" data-id="Projek Saya" data-en="My Projects">Projek Saya</h2>
+  <div class="line"></div>
+  <p class="about-text" data-id="Berikut beberapa projek yang telah saya kerjakan selama proses belajar di PPLG, lengkap dengan peran, teknologi yang digunakan, dan detail prosesnya." data-en="Here are some projects I have worked on while studying in PPLG, complete with roles, technologies used, and process details.">Berikut beberapa projek yang telah saya kerjakan selama proses belajar di PPLG, lengkap dengan peran, teknologi yang digunakan, dan detail prosesnya.</p>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Cari nama projek atau teknologi..." oninput="filterProjects()">
+    <select id="category" onchange="filterProjects()">
+      <option value="all" data-id="Semua Kategori" data-en="All Categories">Semua Kategori</option>
+      <option value="game">Game Development</option>
+      <option value="web">Web Development</option>
+    </select>
+  </div>
+  <div class="grid" id="projectList">
+    <div class="card project-card" data-category="game">
+      <div class="project-img"><img src="https://placehold.co/600x340/3b82f6/ffffff?text=Game+Scratch" alt="Thumbnail Game Scratch"></div>
+      <div class="project-info"><h3>Game Scratch</h3><div class="project-meta" data-id="Peran: Game Designer & Scratch Developer" data-en="Role: Game Designer & Scratch Developer">Peran: Game Designer & Scratch Developer</div><p data-id="Game interaktif yang dibuat menggunakan Scratch untuk melatih logika, ketelitian, dan alur permainan yang menarik." data-en="An interactive game made with Scratch to train logic, accuracy, and engaging gameplay.">Game interaktif yang dibuat menggunakan Scratch untuk melatih logika, ketelitian, dan alur permainan yang menarik.</p><div class="tags"><span>Scratch</span><span>Game</span><span>Interactive</span></div><div class="project-actions"><button type="button" class="project-link" onclick="openProjectDetail('scratch-game')" data-id="Detail Projek →" data-en="Project Detail →">Detail Projek →</button><a href="https://scratch.mit.edu/projects/1446087705" target="_blank" rel="noopener noreferrer" class="project-link">Mainkan di Scratch ↗</a></div></div>
+    </div>
+    <div class="card project-card" data-category="web">
+      <div class="project-img"><img src="https://placehold.co/600x340/2563eb/ffffff?text=Website+Agensi+Game" alt="Thumbnail Website Agensi Game"></div>
+      <div class="project-info"><h3 data-id="Website Agensi Game" data-en="Game Agency Website">Website Agensi Game</h3><div class="project-meta" data-id="Peran: Front-end & UI Layout" data-en="Role: Front-end & UI Layout">Peran: Front-end & UI Layout</div><p data-id="Website profil agensi game dengan tata letak modern untuk menampilkan layanan pembuatan game dan identitas studio." data-en="Game agency profile website with modern layout to showcase game development services and studio identity.">Website profil agensi game dengan tata letak modern untuk menampilkan layanan pembuatan game dan identitas studio.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-actions"><button type="button" class="project-link" onclick="openProjectDetail('agensi-game')" data-id="Detail Projek →" data-en="Project Detail →">Detail Projek →</button></div></div>
+    </div>
+    <div class="card project-card" data-category="game">
+      <div class="project-img"><img src="https://placehold.co/600x340/1d4ed8/ffffff?text=Game+Ular" alt="Thumbnail Game Ular"></div>
+      <div class="project-info"><h3>Game Ular</h3><div class="project-meta" data-id="Peran: Game Designer & Developer" data-en="Role: Game Designer & Developer">Peran: Game Designer & Developer</div><p data-id="Game ular klasik dengan kontrol arah yang responsif, sistem poin saat memakan target, serta tantangan untuk menghindari tabrakan agar permainan makin seru." data-en="Classic snake game with responsive directional controls, point system when eating targets, and challenges to avoid collisions.">Game ular klasik dengan kontrol arah yang responsif, sistem poin saat memakan target, serta tantangan untuk menghindari tabrakan agar permainan makin seru.</p><div class="tags"><span>Game</span><span>Logic</span><span>Arcade</span></div><div class="project-actions"><button type="button" class="project-link" onclick="openProjectDetail('game-ular')" data-id="Detail Projek →" data-en="Project Detail →">Detail Projek →</button><a href="https://share.google/zmr2kYEpectL3qm2P" target="_blank" rel="noopener noreferrer" class="project-link" data-id="Buka Game ↗" data-en="Open Game ↗">Buka Game ↗</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="subtitle" data-id="Kemampuan Saya" data-en="My Abilities">My Abilities</div>
+  <h2 class="section-title" data-id="Skill Saya" data-en="My Skills">Skill Saya</h2>
+  <div class="line"></div>
+  <h2 style="margin-bottom:30px">〈/〉 Hard Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-top"><span>HTML</span><span>80%</span></div><div class="progress"><div style="width:80%"></div></div><div class="level" data-id="TERUS BELAJAR" data-en="KEEP LEARNING">TERUS BELAJAR</div></div>
+    <div class="skill-card"><div class="skill-top"><span>CSS</span><span>75%</span></div><div class="progress"><div style="width:75%"></div></div><div class="level" data-id="TERUS BELAJAR" data-en="KEEP LEARNING">TERUS BELAJAR</div></div>
+    <div class="skill-card"><div class="skill-top"><span>JavaScript</span><span>50%</span></div><div class="progress"><div style="width:50%"></div></div><div class="level" data-id="PEMULA" data-en="BEGINNER">PEMULA</div></div>
+    <div class="skill-card"><div class="skill-top"><span>Scratch</span><span>75%</span></div><div class="progress"><div style="width:75%"></div></div><div class="level" data-id="TERUS BELAJAR" data-en="KEEP LEARNING">TERUS BELAJAR</div></div>
+    <div class="skill-card"><div class="skill-top"><span>UI/UX Design</span><span>65%</span></div><div class="progress"><div style="width:65%"></div></div><div class="level" data-id="TERUS BELAJAR" data-en="KEEP LEARNING">TERUS BELAJAR</div></div>
+  </div>
+  <h2 style="margin:50px 0 25px">✦ Soft Skills</h2>
+  <div class="tags"><span data-id="Disiplin" data-en="Discipline">Disiplin</span><span data-id="Kerja Sama" data-en="Teamwork">Kerja Sama</span><span data-id="Kreativitas" data-en="Creativity">Kreativitas</span><span data-id="Komunikasi" data-en="Communication">Komunikasi</span><span data-id="Tanggung Jawab" data-en="Responsibility">Tanggung Jawab</span><span data-id="Teliti" data-en="Thorough">Teliti</span></div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="certificates" id="certificates">
+  <div class="subtitle" data-id="Pencapaian Saya" data-en="My Achievements">My Achievements</div>
+  <h2 class="section-title" data-id="Sertifikat" data-en="Certificates">Sertifikat</h2>
+  <div class="line"></div>
+  <p class="about-text" data-id="Dokumentasi sertifikat, pelatihan, dan pencapaian selama proses belajar dan pengembangan kompetensi di bidang teknologi dan desain." data-en="Documentation of certificates, training, and achievements during learning and competency development in technology and design.">Dokumentasi sertifikat, pelatihan, dan pencapaian selama proses belajar dan pengembangan kompetensi di bidang teknologi dan desain.</p>
+  <div class="grid">
+    <div class="card certificate-card"><img src="poto.4.jpeg" alt="Sertifikat 1 - Literasi Komputer dan Internet" onerror="this.onerror=null;this.src='https://placehold.co/500x300/4285f4/ffffff?text=Literasi+Komputer+dan+Internet';"><div class="certificate-info"><span>SERTIFIKAT 01</span><h3 data-id="literasi komputer dan internet" data-en="computer and internet literacy">literasi komputer dan internet</h3><p data-id="Bukti pelatihan dalam penggunaan teknologi informasi, komputer, dan internet secara sehat dan efektif." data-en="Training proof in using information technology, computers, and the internet in a healthy and effective way.">Bukti pelatihan dalam penggunaan teknologi informasi, komputer, dan internet secara sehat dan efektif.</p></div></div>
+    <div class="card certificate-card"><img src="poto.2.jpeg" alt="Sertifikat 2 - Juara Umum PMR" onerror="this.onerror=null;this.src='https://placehold.co/500x300/2563eb/ffffff?text=Juara+Umum+PMR';"><div class="certificate-info"><span>SERTIFIKAT 02</span><h3 data-id="juara umum pmr" data-en="PMR overall champion">juara umum pmr</h3><p data-id="Capaian prestasi Juara Umum pada kegiatan lomba Palang Merah Remaja (PMR)." data-en="Overall Champion achievement in the Youth Red Cross (PMR) competition.">Capaian prestasi Juara Umum pada kegiatan lomba Palang Merah Remaja (PMR).</p></div></div>
+    <div class="card certificate-card"><img src="poto.3.jpeg" alt="Sertifikat 3 - Juara 3 Tandu" onerror="this.onerror=null;this.src='https://placehold.co/500x300/1d4ed8/ffffff?text=Juara+3+Tandu';"><div class="certificate-info"><span>SERTIFIKAT 03</span><h3 data-id="juara 3 tandu" data-en="3rd place stretcher">juara 3 tandu</h3><p data-id="Pelatihan dan capaian prestasi Juara 3 dalam kategori lomba tandu PMR." data-en="Training and 3rd place achievement in the PMR stretcher competition category.">Pelatihan dan capaian prestasi Juara 3 dalam kategori lomba tandu PMR.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="subtitle" data-id="Hubungi Saya" data-en="Get In Touch">Get In Touch</div>
+  <h2 class="section-title" data-id="Hubungi Saya" data-en="Contact Me">Hubungi Saya</h2>
+  <div class="line" style="margin:0 auto 35px"></div>
+  <p class="contact-intro" data-id="Punya pertanyaan, ide proyek, atau ingin berdiskusi seputar desain dan web? Silakan hubungi saya melalui kanal berikut." data-en="Have questions, project ideas, or want to discuss design and web? Feel free to contact me through the following channels.">Punya pertanyaan, ide proyek, atau ingin berdiskusi seputar desain dan web? Silakan hubungi saya melalui kanal berikut.</p>
+  <h2 style="text-align:left;margin-bottom:25px" data-id="Mari Terhubung!" data-en="Let's Connect!">Mari Terhubung!</h2>
+  <p class="about-text" style="text-align:left" data-id="Saya terbuka untuk belajar bersama, bertukar pikiran, serta mengembangkan portofolio di bidang UI/UX dan pengembangan web." data-en="I am open to learning together, exchanging ideas, and developing portfolios in UI/UX and web development.">Saya terbuka untuk belajar bersama, bertukar pikiran, serta mengembangkan portofolio di bidang UI/UX dan pengembangan web.</p>
+  <div class="contact-list">
+    <a href="mailto:noah.az.zalfa@gmail.com" class="contact-card"><div class="contact-icon">✉</div><div><small>EMAIL</small><strong>noah.az.zalfa@gmail.com</strong></div></a>
+    <a href="https://www.instagram.com/snoopy_bloopy?hvrq=MTNiZG9qMmVpbjVwdQ==" target="_blank" rel="noopener noreferrer" class="contact-card"><div class="contact-icon">◎</div><div><small>INSTAGRAM</small><strong>@snoopy_bloopy</strong></div></a>
+    <div class="contact-card"><div class="contact-icon">📍</div><div><small data-id="LOKASI" data-en="LOCATION">LOKASI</small><strong data-id="Banjarmasin, Kalimantan Selatan" data-en="Banjarmasin, South Kalimantan">Banjarmasin, Kalimantan Selatan</strong></div></div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="projectModal" onclick="closeOnBackdrop(event)">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="modalTitle">Detail Projek</h3><button type="button" class="modal-close" onclick="closeProjectDetail()" aria-label="Tutup">×</button></div>
+    <div class="modal-section"><h4 data-id="Latar Belakang & Tujuan" data-en="Background & Goals">Latar Belakang & Tujuan</h4><p id="modalGoal"></p></div>
+    <div class="modal-section"><h4 data-id="Proses & Peran Saya" data-en="Process & My Role">Proses & Peran Saya</h4><p id="modalProcess"></p></div>
+    <div class="modal-section"><h4 data-id="Tantangan, Solusi & Pembelajaran" data-en="Challenges, Solutions & Learnings">Tantangan, Solusi & Pembelajaran</h4><p id="modalLesson"></p></div>
+    <div class="modal-section" id="modalLinkSection" style="display:none;"><h4 data-id="Tautan Projek" data-en="Project Link">Tautan Projek</h4><p><a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="project-link">Buka Projek ↗</a></p></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Noah Az Zalfa. All Rights Reserved.</p>
+  <p>Designed with 💙</p>
+</footer>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const projectDetails = {
+  "scratch-game": {title: "Game Scratch",goal: "Menghadirkan permainan interaktif yang melatih respons, logika, dan pengalaman bermain yang seru menggunakan Scratch.",process: "Merancang alur permainan, mengatur gerak sprite, kondisi menang/kalah, dan skor menggunakan blok pemrograman Scratch.",lesson: "Belajar menyusun logika blok yang rapi serta menguji alur permainan agar nyaman dan responsif saat dimainkan.",url: "https://scratch.mit.edu/projects/1446087705",linkText: "Mainkan di Scratch ↗"},
+  "agensi-game": {title: "Website Agensi Game",goal: "Menyediakan halaman web informasi agensi game yang memperkenalkan layanan pembuatan game dan identitas tim dengan tampilan rapi.",process: "Menyusun struktur halaman menggunakan HTML dan menata komponen kartu, warna, serta tipografi menggunakan CSS dan interaksi dasar JavaScript.",lesson: "Tantangannya adalah menyelaraskan proporsi elemen di berbagai ukuran layar. Solusinya menggunakan grid dan flexbox yang responsif, sekaligus melatih kerapian penamaan kelas.",url: "",linkText: ""},
+  "game-ular": {title: "Game Ular",goal: "Membuat permainan ular bergaya arkade yang melatih ketangkasan, refleks arah, dan perencanaan jalur gerak pemain.",process: "Merancang mekanik pergerakan ular, kemunculan target/makanan, penambahan skor, serta kondisi game over saat menabrak batas atau tubuh sendiri.",lesson: "Saya belajar mengatur ritme gerakan, deteksi tabrakan, dan alur skor agar permainan terasa responsif dan menantang.",url: "https://share.google/zmr2kYEpectL3qm2P",linkText: "Buka Game Ular ↗"}
+};
+function openProjectDetail(key) {
+  const data = projectDetails[key]; if (!data) return;
+  document.getElementById("modalTitle").textContent = data.title;
+  document.getElementById("modalGoal").textContent = data.goal;
+  document.getElementById("modalProcess").textContent = data.process;
+  document.getElementById("modalLesson").textContent = data.lesson;
+  const linkSection = document.getElementById("modalLinkSection");
+  const externalLink = document.getElementById("modalExternalLink");
+  if (data.url) {externalLink.href = data.url;externalLink.textContent = data.linkText || "Buka Projek ↗";linkSection.style.display = "block";} else {linkSection.style.display = "none";}
+  document.getElementById("projectModal").classList.add("active");
+}
+function closeProjectDetail() {document.getElementById("projectModal").classList.remove("active");}
+function closeOnBackdrop(event) {if (event.target.id === "projectModal") {closeProjectDetail();}}
+function toggleMenu() {document.getElementById("nav").classList.toggle("active");}
+document.querySelectorAll(".nav a").forEach(link => {link.addEventListener("click", () => {document.getElementById("nav").classList.remove("active");});});
+function toggleTheme() {document.body.classList.toggle("dark");}
+window.addEventListener("scroll", () => {const button = document.getElementById("backTop");button.style.display = window.scrollY > 400 ? "block" : "none";});
+function filterProjects() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const category = document.getElementById("category").value;
+  document.querySelectorAll(".project-card").forEach(card => {
+    const text = card.innerText.toLowerCase(); const type = card.dataset.category;
+    const matchSearch = text.includes(search); const matchCategory = category === "all" || category === type;
+    card.style.display = matchSearch && matchCategory ? "flex" : "none";
+  });
+}
+// BAHASA INDONESIA / ENGLISH
+let indo = true;
+function gantiBahasa(){
+  indo = !indo;
+  document.querySelectorAll('[data-id]').forEach(el=>{
+    el.textContent = indo ? el.getAttribute('data-id') : el.getAttribute('data-en');
+  });
+  document.documentElement.lang = indo ? 'id' : 'en';
+  document.querySelector('.lang-btn').textContent = indo ? 'ID | EN' : 'EN | ID';
+}
+</script>
+</body>
+</html>
